@@ -12,7 +12,7 @@ Date Updated: November 14, 2026
 import sys
 import pygame
 from settings import Settings
-# from game_stats import GameStats
+from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
 # from alien import Alien
@@ -42,7 +42,7 @@ class AlienInvasion:
             (self.settings.screen_w, self.settings.screen_h)
             )
         #Milestone2/Final: Game stats and HUD
-        # self.game_stats = GameStats(self)
+        self.game_stats = GameStats(self)
         # self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
@@ -77,37 +77,41 @@ class AlienInvasion:
 
                 # Milestone 2: Fleet and collision logic
                 self.alien_fleet.update_fleet()
-                # self._check_collisions()
+                self._check_collisions()
                 
                 
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
     def _check_collisions(self):
-        """Check collisions between the ship, aliens, and bullets."""
-        #check collisions for ship 
-        if self.ship.check_collisions(self.alien_fleet.fleet):
-            self._check_game_status()
-            #subtract one life if possible
+        destroyed_aliens = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
 
-        #check collisions for aliens and bottom of screen
-        if self.alien_fleet.check_fleet_bottom():
-            self._check_game_status()
-        #check collisisons projectiles and aliens
-        collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
-        if collisions:
+        if destroyed_aliens:
             self.impact_sound.play()
-            self.impact_sound.fadeout(500)
-            self.game_stats.update(collisions)
-            self.HUD.update_scores()
+        # """Check collisions between the ship, aliens, and bullets."""
+        # #check collisions for ship 
+        # if self.ship.check_collisions(self.alien_fleet.fleet):
+        #     self._check_game_status()
+        #     #subtract one life if possible
 
-        if self.alien_fleet.check_destroyed_status():
-            self._reset_level()
-            self.settings.increase_difficulty()
-            # update game stats level
-            self.game_stats.update_level()
-            # update HUD view 
-            self.HUD._update_level()   
+        # #check collisions for aliens and bottom of screen
+        # if self.alien_fleet.check_fleet_bottom():
+        #     self._check_game_status()
+        # #check collisisons projectiles and aliens
+        # collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
+        # if collisions:
+        #     self.impact_sound.play()
+        #     self.impact_sound.fadeout(500)
+        #     self.game_stats.update(collisions)
+        #     self.HUD.update_scores()
+
+        # if self.alien_fleet.check_destroyed_status():
+        #     self._reset_level()
+        #     self.settings.increase_difficulty()
+        #     # update game stats level
+        #     self.game_stats.update_level()
+        #     # update HUD view 
+        #     self.HUD._update_level()   
 
     def _check_game_status(self):
         """Update remaining lives and determine whether the game ends."""

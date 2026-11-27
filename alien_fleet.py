@@ -98,7 +98,26 @@ class AlienFleet:
             alien.draw_alien()
 
     def check_collisions(self, other_group):
-        return pygame.sprite.groupcollide(self.fleet, other_group, True, True)   
+        """
+        Check bullet collisions and apply damage to aliens.
+
+        Args:
+            other_groups: The group contatingn player bullets.
+
+        Returns: 
+            list: ALiens that were destroyed by collisions.     
+        """
+        collisions = pygame.sprite.groupcollide(self.fleet, other_group, False, True)
+
+        destroyed_aliens = []
+
+        for alien, bullets in collisions.items():
+            for bullet in bullets:
+                if alien.take_damage():
+                    alien.kill()
+                    destroyed_aliens.append(alien)
+                    break
+        return destroyed_aliens          
 
 
     def check_fleet_bottom(self):
