@@ -38,8 +38,11 @@ class AlienFleet:
 
                 if col % 2 == 0 or row % 2 == 0:
                     continue
+                health = 1 + (row % 3)
 
-                self._create_alien(current_x, current_y)
+                self._create_alien(current_x, current_y, health)
+
+            
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
         half_screen = self.settings.screen_h // 2
@@ -66,8 +69,9 @@ class AlienFleet:
 
         return int(fleet_w), int(fleet_h)
 
-    def _create_alien(self, current_x: int, current_y: int):
-        new_alien = Alien(self, current_x, current_y)
+    def _create_alien(self, current_x: int, current_y: int, health = 1):
+        """Create an alien with a specific amount of health"""
+        new_alien = Alien(self, current_x, current_y, health)
         self.fleet.add(new_alien)
 
     def _check_fleet_edges(self):
