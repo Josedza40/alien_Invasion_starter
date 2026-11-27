@@ -84,20 +84,24 @@ class AlienInvasion:
             self.clock.tick(self.settings.FPS)
 
     def _check_collisions(self):
+        """Check collisions between the ship, aliens, and bullets."""
+
+         #check collisions for ship 
+        if self.ship.check_collisions(self.alien_fleet.fleet):
+            self._check_game_status()
+            return
+         #check collisions for aliens and bottom of screen
+        if self.alien_fleet.check_fleet_bottom():
+              self._check_game_status()
+              return
+
+         #check collisisons projectiles and aliens
         destroyed_aliens = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
 
         if destroyed_aliens:
             self.impact_sound.play()
-        # """Check collisions between the ship, aliens, and bullets."""
-        # #check collisions for ship 
-        # if self.ship.check_collisions(self.alien_fleet.fleet):
-        #     self._check_game_status()
         #     #subtract one life if possible
 
-        # #check collisions for aliens and bottom of screen
-        # if self.alien_fleet.check_fleet_bottom():
-        #     self._check_game_status()
-        # #check collisisons projectiles and aliens
         # collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
         # if collisions:
         #     self.impact_sound.play()
@@ -114,17 +118,20 @@ class AlienInvasion:
         #     self.HUD._update_level()   
 
     def _check_game_status(self):
-        """Update remaining lives and determine whether the game ends."""
-        if self.game_stats.ship_left > 0:
-            self.game_stats.ship_left -= 1
-            self._reset_level()
-            # sleep(0.5)
-        else:
-            self.game_active = False    
-        
-        
-        
+        """Reduce lives and reset the game or end it when no lives remain."""
 
+        self.game_stats.ship_left -= 1
+
+        if self.game_stats.ship_left > 0:
+            self._reset_level()
+            self.ship._center_ship()
+            pygame.time.wait(500)
+        else:
+            self.game_active = False
+            self.ship.arsenal.rapid_fire_active = False
+            self.ship.moving_left = False
+            self.ship.moving_right = False
+            print("Game Over! No lives remaining.")
 
     def _reset_level(self):
         """Clear existing bullets and rebuild the alien fleet."""

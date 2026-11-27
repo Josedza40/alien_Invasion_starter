@@ -69,9 +69,9 @@ class Ship:
         """Tell the arsenal to fire a spread shot."""
         return self.arsenal.fire_spread_shot()
 
-    # def check_collisions(self, other_group):
-      #  """Check whether the ship has collided with an enemy."""
-       # if pygame.sprite.spritecollideany(self, other_group): 
-        #    self._center_ship()
-         #   return True
-        # return False
+    def check_collisions(self, other_group):
+        """Check whether the ship has collided with an enemy."""
+        if pygame.sprite.spritecollideany(self, other_group): 
+            self._center_ship()
+            return True
+        return False
