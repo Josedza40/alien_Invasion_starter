@@ -1,3 +1,13 @@
+"""
+Program Name: Alien Invasion - Battle Mode
+Author: Jose Daniel Zambrano
+Purpose: Represent alien enemies, including movement,
+         health values, damage handling, and drawing.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 27, 2026
+"""
+
+
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
@@ -6,6 +16,7 @@ if TYPE_CHECKING:
     from alien_fleet import AlienFleet
 
 class Alien(Sprite):
+    """Represent an alien enemy with movement and health."""
     def __init__(self, fleet : 'AlienFleet', x: float, y: float, health = 1):
         """
     Initialize an alien with its position and health.
@@ -37,6 +48,7 @@ class Alien(Sprite):
 
 
     def update(self):
+            """Move the alien according to the fleet's direction and speed."""
             temp_speed = self.settings.fleet_speed
 
             
@@ -46,9 +58,11 @@ class Alien(Sprite):
             self.rect.y = self.y
 
     def check_edges(self):
+         """Check whether the alien has reached a screen edge."""
          return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
 
     def draw_alien(self):
+        """Draw the alien image at its current position."""
         self.screen.blit(self.image, self.rect)
 
     def take_damage(self, damage = 1):

@@ -1,3 +1,12 @@
+"""
+Program Name: Alien Invasion - Battle Mode
+Author: Jose Daniel Zambrano
+Purpose: Manage alien fleet formation, movement, enemy health
+         assignments, collision detection, and fleet status.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 27, 2026
+"""
+
 
 import pygame
 from alien import Alien
@@ -8,8 +17,9 @@ if TYPE_CHECKING:
 
 
 class AlienFleet:
-
+    """Manage the creation, movement, and collision of alien enemies."""
     def __init__(self, game: 'AlienInvasion'):
+        """Initialize the alien fleet and its movement settings."""
         self.game = game
         self.settings = game.settings
         self.fleet = pygame.sprite.Group()
@@ -19,6 +29,7 @@ class AlienFleet:
         self.create_fleet()
 
     def create_fleet(self):
+        """Calculate fleet dimensions and create the alien fleet."""
         alien_w = self.settings.alien_w
         alien_h = self.settings.alien_h
         screen_w = self.settings.screen_w
@@ -31,6 +42,7 @@ class AlienFleet:
         self._create_rectangle_fleet(alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
+        """Create aliens in a spaced formation with different health values"""
         for row in range(fleet_h):
             for col in range(fleet_w):
                 current_x = alien_w * col + x_offset
@@ -45,6 +57,7 @@ class AlienFleet:
             
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
+        """Calculate the starting offsets used to center the fleet."""
         half_screen = self.settings.screen_h // 2
         fleet_horizontal_space = fleet_w * alien_w
         fleet_vertical_space = fleet_h * alien_h
@@ -54,6 +67,7 @@ class AlienFleet:
         return x_offset,y_offset
 
     def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h):
+        """Determine how many alien rows and columns fit on screen."""
         fleet_w = screen_w // alien_w
         fleet_h = (screen_h / 2) // alien_h
 
@@ -75,6 +89,7 @@ class AlienFleet:
         self.fleet.add(new_alien)
 
     def _check_fleet_edges(self):
+        """Reverse fleet direction when an alien reaches a screen edge."""
         alien: Alien
         for alien in self.fleet:
             if alien.check_edges():
@@ -83,16 +98,19 @@ class AlienFleet:
                 break  
 
     def _drop_alien_fleet(self):
+        """Move all aliens downward when the fleet changes direction."""
         for alien in self.fleet:
             alien.y += self.fleet_drop_speed
 
             
 
     def update_fleet(self):
+        """Check fleet boundaries and update alien positions."""
         self._check_fleet_edges()
         self.fleet.update()
 
     def draw(self):
+        """Draw all aliens in the fleet on the game screen."""
         alien: 'Alien'
         for alien in self.fleet:
             alien.draw_alien()
@@ -121,6 +139,7 @@ class AlienFleet:
 
 
     def check_fleet_bottom(self):
+        """Return True when an alien reaches the bottom of the screen."""
         alien: Alien
         for alien in self.fleet:
             if alien.rect.bottom >= self.settings.screen_h:
@@ -128,6 +147,7 @@ class AlienFleet:
         return False
     
     def check_destroyed_status(self):
+        """Return True when no aliens remain in the fleet."""
         return not self.fleet
         
 
