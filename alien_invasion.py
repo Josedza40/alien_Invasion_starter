@@ -100,8 +100,14 @@ class AlienInvasion:
 
         if destroyed_aliens:
             self.impact_sound.play()
-        #     #subtract one life if possible
+            
+        if self.alien_fleet.check_destroyed_status():
+            self._reset_level()
+            self.settings.increase_difficulty()
+            # update game stats level
+            self.game_stats.update_level()
 
+        #     #subtract one life if possible
         # collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
         # if collisions:
         #     self.impact_sound.play()
@@ -109,11 +115,6 @@ class AlienInvasion:
         #     self.game_stats.update(collisions)
         #     self.HUD.update_scores()
 
-        # if self.alien_fleet.check_destroyed_status():
-        #     self._reset_level()
-        #     self.settings.increase_difficulty()
-        #     # update game stats level
-        #     self.game_stats.update_level()
         #     # update HUD view 
         #     self.HUD._update_level()   
 
