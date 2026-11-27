@@ -52,3 +52,47 @@ I also temporarily disabled the alien fleet, scoring system, HUD, and Play butto
 **Milestone_2_Demo:** Coming soon.
 
 **Final_Project_Demo:** Coming soon.
+
+## Milestone 2 - Fleet and Collision Logic
+
+For Milestone 2, I brought back the alien fleet and added new mechanics to make the game more challenging.
+
+### Enemy Health System
+
+I modified the Alien class so enemies have different amounts of health.
+
+- Normal aliens require 1 hit to destroy.
+- Armored aliens require 2 hits to destroy.
+- Heavy aliens require 3 hits to destroy.
+
+I used the row positions in the fleet to assign different health values to the aliens.
+
+### Custom Collision Detection
+
+I updated the collision system so aliens are not automatically destroyed after being hit by a bullet.
+
+Instead, each bullet reduces the alien's health by one. Once an alien reaches zero health, it is removed from the fleet.
+
+Both Spread Shot and Rapid Fire work with the new collision system.
+
+### Player Lives and Game Over
+
+The player starts with three lives.
+
+When an alien touches the ship or reaches the bottom of the screen, the player loses one life.
+
+If lives remain, the ship and alien fleet reset. When all three lives are lost, the game stops updating gameplay.
+
+### Level Progression
+
+After all aliens are destroyed, a new fleet is created.
+
+The game also increases the movement speeds, making each new level more challenging.
+
+### Milestone 2 Code Isolation
+
+The HUD, scoring display, and Play button remain disabled because they are part of the final submission.
+
+### Milestone 2 Demonstration
+
+**Milestone_2_Demo:** Coming soon.
