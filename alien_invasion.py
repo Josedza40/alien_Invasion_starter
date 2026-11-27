@@ -16,7 +16,7 @@ from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
 # from alien import Alien
-# from alien_fleet import AlienFleet
+from alien_fleet import AlienFleet
 # from time import  sleep
 # from button import Button
 # from hud import HUD
@@ -56,8 +56,8 @@ class AlienInvasion:
 
         self.ship = Ship(self, Arsenal(self))
         # Milestone 2: Alien Fleet
-        # self.alien_fleet = AlienFleet(self)
-        # self.alien_fleet.create_fleet()
+        self.alien_fleet = AlienFleet(self)
+        
 
         # Final Submission: Play Button and game states
         # self.play_button = Button(self, 'Play')
@@ -76,7 +76,7 @@ class AlienInvasion:
                     self.laser_sound.fadeout(250)
 
                 # Milestone 2: Fleet and collision logic
-                # self.alien_fleet.update_fleet()
+                self.alien_fleet.update_fleet()
                 # self._check_collisions()
                 
                 
@@ -145,7 +145,7 @@ class AlienInvasion:
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
         # Milestone 2: Alien Fleet
-        # self.alien_fleet.draw()
+        self.alien_fleet.draw()
 
         # Final Submission: HUD and Play Button 
         # self.HUD.draw()
