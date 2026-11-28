@@ -49,7 +49,7 @@ I also temporarily disabled the alien fleet, scoring system, HUD, and Play butto
 
 **Milestone_1_Demo:** https://youtu.be/Qi1usb292Ns.
 
-**Milestone_2_Demo:** Coming soon.
+**Milestone_2_Demo:** (https://youtu.be/uj41YHzJDfA)
 
 **Final_Project_Demo:** Coming soon.
 
@@ -95,4 +95,4 @@ The HUD, scoring display, and Play button remain disabled because they are part 
 
 ### Milestone 2 Demonstration
 
-**Milestone_2_Demo:** Coming soon.
+**Milestone_2_Demo:** (https://youtu.be/uj41YHzJDfA)
