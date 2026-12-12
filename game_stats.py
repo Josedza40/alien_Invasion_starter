@@ -59,12 +59,12 @@ class GameStats():
         self.score = 0
         self.level = 1
 
-    def update(self, collisions):
+    def update(self, destroyed_aliens):
         """Update score statistics after aliens are destroyed."""
         
         # update score
-        self._update_score(collisions)
-        
+        self._update_score(destroyed_aliens)
+
         # update max_score
         self._update_max_score()
         
@@ -84,10 +84,9 @@ class GameStats():
         #print(f'Hi: {self.hi_score}')    
 
 
-    def _update_score(self, collisions):
+    def _update_score(self, destroyed_aliens):
         """Add points based on the destroyed aliens."""
-        for alien in collisions.values():
-            self.score += self.settings.alien_points
+        self.score += len(destroyed_aliens) * self.settings.alien_points
         #print(f'Basic: {self.score}')
 
     def update_level(self):

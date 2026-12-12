@@ -100,6 +100,8 @@ class AlienInvasion:
 
         if destroyed_aliens:
             self.impact_sound.play()
+            self.game_stats.update(destroyed_aliens)
+            print(f"Current Score: {self.game_stats.score}")
             
         if self.alien_fleet.check_destroyed_status():
             self._reset_level()
