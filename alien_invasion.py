@@ -18,7 +18,7 @@ from arsenal import Arsenal
 # from alien import Alien
 from alien_fleet import AlienFleet
 # from time import  sleep
-# from button import Button
+from button import Button
 # from hud import HUD
 
 class AlienInvasion:
@@ -60,8 +60,8 @@ class AlienInvasion:
         
 
         # Final Submission: Play Button and game states
-        # self.play_button = Button(self, 'Play')
-        self.game_active = True
+        self.play_button = Button(self, 'Play')
+        self.game_active = False
 
     def run_game(self):
         """Run the main game loop and continuously update the screen."""
@@ -144,9 +144,23 @@ class AlienInvasion:
         """Reset the game and begin a new session."""
         self.settings.initialize_dynamic_settings()
         self.game_stats.reset_stats()
-        self.HUD.update_scores()
+
         self._reset_level()
         self.ship._center_ship()
+
+        # Reset player movement
+        self.ship.moving_left = False
+        self.ship.moving_right = False
+
+        # Reset Rapid Fire
+        self.ship.arsenal.rapid_fire_active = False
+        self.ship.arsenal.last_rapid_shot = pygame.time.get_ticks()
+
+        # Reset the fleet's movement direction
+        self.alien_fleet.fleet_direction = self.settings.fleet_direction
+
+
+        # self.HUD.update_scores()
         self.game_active = True
         pygame.mouse.set_visible(False)      
 
@@ -156,14 +170,13 @@ class AlienInvasion:
         """Draw the Milestone 1 prototype."""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
-        # Milestone 2: Alien Fleet
         self.alien_fleet.draw()
 
         # Final Submission: HUD and Play Button 
         # self.HUD.draw()
-        # if not self.game_active:
-        #    self.play_button.draw()
-        #    pygame.mouse.set_visible(True)
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
 
         pygame.display.flip()
 
@@ -181,14 +194,14 @@ class AlienInvasion:
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
             # Final Submission: Play button    
-            # elif event.type == pygame.MOUSEBUTTONDOWN:
-            #    self._check_button_clicked() 
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                self._check_button_clicked()
 
     def _check_button_clicked(self):
         """Check whether the player clicked the Play button."""
         mouse_pos = pygame.mouse.get_pos()
-        if self.play_button.check_clicked(mouse_pos):
-            self.restart_game()   
+        if not self.game_active and self.play_button.check_clicked(mouse_pos):
+            self.restart_game()
 
     def _check_keyup_events(self, event):
         """Stop movement or rapid fire when keys are released."""
