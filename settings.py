@@ -65,7 +65,7 @@ class Settings:
         self.rapid_fire_delay = 150
         self.normal_fire_delay = 400
         self.spread_shot_count = 3
-        self.spread_shot_speed = 7
+        self.spread_shot_speed = 2
 
 
     def increase_difficulty(self):
