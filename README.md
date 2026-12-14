@@ -1,3 +1,25 @@
+
+## Final Submission - Milestone 3
+
+For the final milestone, I focused on completing the
+game's interface and game-state functionality.
+
+### Completed Features
+- Play button to start and restart the game.
+- HUD displaying score, high score, level, and lives.
+- Scoring system that works with custom enemy health.
+- Game-over functionality after losing three lives.
+- High-score saving between game sessions.
+- Updated keyboard controls and gameplay improvements.
+- Completed code documentation.
+
+### Final Demonstration
+**Final_Project_Demo:** https://youtu.be/eFGhYeGh6TE
+
+
+
+
+
 # Alien Invasion - Battle Mode
 
 ## Project Description
