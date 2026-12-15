@@ -14,7 +14,14 @@ game's interface and game-state functionality.
 - Completed code documentation.
 
 ### Final Demonstration
-**Final_Project_Demo:** https://youtu.be/eFGhYeGh6TE
+**Final_Project_Demo:** https://youtu.be/j-uxKvHgMmU
+
+This presentation includes a demonstration of the
+completed game and an architectural postmortem
+covering OOP, SOLID principles, development
+challenges, risk management, and lessons learned.
+
+Powerpoint Presentation attached to Blackboard
 
 
 
