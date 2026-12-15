@@ -16,6 +16,11 @@ game's interface and game-state functionality.
 ### Final Demonstration
 **Final_Project_Demo:** https://youtu.be/j-uxKvHgMmU
 
+### Presentation Slides
+
+[View PowerPoint Presentation](presentations/Alien_Invasion_JD_Game_Studios.pptx)
+
+
 This presentation includes a demonstration of the
 completed game and an architectural postmortem
 covering OOP, SOLID principles, development
